@@ -95,6 +95,8 @@ uv run posteriorbench aggregate instruction_r0.json --expect-replicates 0
 
 The [dataset](https://huggingface.co/datasets/Transluce/PosteriorBench) contains 50 million labeled responses from Qwen3.5-0.8B for each of 20 prompts (146 GB). Evaluating a sampler does not require downloading it.
 
+Tokens with probability below about 1e-8 almost never appear in the responses, so $\hat{p}(S)$ for the `chinese_character` tasks is about 10% lower than under exact sampling. This issue was first noticed by Jaret Arnold. See the [dataset card](https://huggingface.co/datasets/Transluce/PosteriorBench#very-rare-tokens) for details.
+
 [docs/data.md](docs/data.md) describes the files.
 
 ## Citation
